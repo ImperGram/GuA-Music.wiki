@@ -3,7 +3,7 @@
 
 Welcome everyone to the first page of the GuA SoundCloud library wiki for Android. This page describes the following functions:
 
-- auth (AuthSoundCloud),
+- [auth (AuthSoundCloud)[https://github.com/ImperGram/GuA-Music/wiki/GuA-SoundCloud#auth-authsoundcloud],
 - exchangeCodeForToken (AuthSoundCloud)
 
 ### auth (AuthSoundCloud)
