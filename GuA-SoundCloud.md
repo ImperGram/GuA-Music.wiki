@@ -3,8 +3,9 @@
 
 Welcome everyone to the first page of the GuA SoundCloud library wiki for Android. This page describes the following functions:
 
-- [auth (AuthSoundCloud)](https://github.com/ImperGram/GuA-Music/wiki/GuA-SoundCloud#auth-authsoundcloud),
-- exchangeCodeForToken (AuthSoundCloud)
+- [auth() (AuthSoundCloud)](https://github.com/ImperGram/GuA-Music/wiki/GuA-SoundCloud#auth-authsoundcloud),
+- exchangeCodeForToken() (AuthSoundCloud)
+- SoundCloudTokenResponse (Data Class)
 
 ### auth (AuthSoundCloud)
 
@@ -51,4 +52,111 @@ scAuth.auth(context,
             "you_client_ID", 
             "you _redirect_uri")
 )
+```
+
+### exchangeCodeForToken (AuthSoundCloud)
+
+The function accepts: context, clientID, clientSecret, redirectURI, code.
+
+<details>
+<summary>Detailed description of each passed value:</summary>
+
+* Read about context [here](https://developer.android.com/reference/android/content/Context)
+* clientID - this is your client ID value, you can see it in [your app list](https://soundcloud.com/you/apps)
+* clientSecret - this is your client secret value, you can see it in [your app list](https://soundcloud.com/you/apps)
+* redirectURI - this is your redirect URI value, you can see it in [your app list](https://soundcloud.com/you/apps)
+* code - the temporary authorization code received from the SoundCloud redirect Intent.
+
+</details>
+
+The exchangeCodeForToken() method is the final step of the OAuth 2.0 process. It exchanges the temporary authorization code for a permanent access token.
+
+<details>
+<summary>What the function does:</summary>
+
+1. Retrieve State:
+
+* The function retrieves the previously saved `code_verifier` from SharedPreferences.
+
+2. Verify PKCE:
+
+* It includes the `code_verifier` in the request to prove that the exchange request comes from the same app instance that started the authorization.
+
+3. Secure POST Request:
+
+* It sends a POST request to `https://secure.soundcloud.com/oauth/token` containing the `grant_type`, `client_id`, `client_secret`, `code`, and `redirect_uri`.
+
+4. Handle Response:
+
+* The function parses the JSON response from SoundCloud. If successful, it returns a `SoundCloudTokenResponse` object containing the `access_token`.
+* If the server returns an error (e.g., 401 or invalid_client), it passes the error through the callback.
+
+</details>
+
+Usage example:
+
+```kotlin
+val scAuth = AuthSoundCloud()
+
+scAuth.exchangeCodeForToken(
+    context = context,
+    clientID = "your_client_ID",
+    clientSecret = "your_client_secret",
+    redirectURI = "your_redirect_uri",
+    code = receivedCode
+) { tokenResponse, error ->
+    if (tokenResponse != null) {
+        // Success: access your token via tokenResponse.accessToken
+    } else {
+        // Handle error
+    }
+}
+
+```
+
+### SoundCloudTokenResponse (Data Class)
+
+This is the model returned by the `exchangeCodeForToken` function. It contains the essential data needed to make authorized requests to the SoundCloud API.
+
+<details>
+<summary>Detailed description of each value in the response:</summary>
+
+* **accessToken** (String) - The main token used for authorization. You must include this in the header of your API requests as `Authorization: OAuth <token>`.
+* **tokenType** (String) - Typically "Bearer". It indicates the type of token provided by the server.
+* **scope** (String) - Defines the permissions granted by the user (e.g., "non-expiring" or "standard").
+* **refreshToken** (String?) - Optional. A token used to obtain a new access token when the current one expires.
+
+</details>
+
+The `SoundCloudTokenResponse` object is automatically parsed from the JSON response received from the SoundCloud OAuth server.
+
+<details>
+<summary>What the data class does:</summary>
+
+1. **Mapping JSON Data**:
+
+* It maps the raw server response (keys like `access_token`, `refresh_token`) to Kotlin-friendly camelCase properties.
+
+2. **Persistence Ready**:
+
+* The values provided here are designed to be saved in `SharedPreferences` or a database for long-term session management.
+
+3. **Error Abstraction**:
+
+* If the server response is missing a required field, the parsing logic within the library will trigger an error before it reaches your UI code.
+
+</details>
+
+Usage example:
+
+```kotlin
+// Inside the exchangeCodeForToken callback
+if (tokenResponse != null) {
+    val token = tokenResponse.accessToken
+    val type = tokenResponse.tokenType
+    
+    // Example: Save to SharedPreferences
+    saveToPrefs(token, type)
+}
+
 ```
