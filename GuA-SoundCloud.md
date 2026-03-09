@@ -7,6 +7,7 @@ Welcome everyone to the first page of the GuA SoundCloud library wiki for Androi
 - [exchangeCodeForToken() (AuthSoundCloud)](https://github.com/ImperGram/GuA-Music/wiki/GuA-SoundCloud#exchangecodefortoken-authsoundcloud),
 - [SoundCloudTokenResponse (Data Class)](https://github.com/ImperGram/GuA-Music/wiki/GuA-SoundCloud#soundcloudtokenresponse-data-class),
 - [refreshToken() (AuthSoundCloud)](https://github.com/ImperGram/GuA-Music/wiki/GuA-SoundCloud#refreshToken-authsoundcloud)
+- [signOut() (AuthSoundCloud)](https://github.com/ImperGram/GuA-Music/wiki/GuA-SoundCloud#signOut-authsoundcloud)
 
 ### auth() (AuthSoundCloud)
 
@@ -217,6 +218,58 @@ scAuth.refreshToken(
         )
     } else if (error != null) {
         // Handle error: usually means the user needs to log in again
+    }
+}
+
+```
+
+### signOut() (AuthSoundCloud)
+
+The function accepts: accessToken.
+
+<details>
+<summary>Detailed description of each passed value:</summary>
+
+* accessToken - the current access token of the user you want to sign out. This token will be invalidated on the SoundCloud server.
+
+</details>
+
+The `signOut()` method is used to securely terminate the user's session. It informs SoundCloud that the specific access token should no longer be valid.
+
+<details>
+<summary>What the function does:</summary>
+
+1. **Prepare JSON body**:
+
+* The function wraps the `access_token` into a JSON object.
+* It uses the `.toMediaTypeOrNull()` extension to safely define the request as `application/json`.
+
+2. **Revoke session**:
+
+* It sends a POST request to `https://secure.soundcloud.com/sign-out`.
+
+3. **Status Handling**:
+
+* **200/204 Success**: The session was successfully closed on the server.
+* **401 Unauthorized**: The token is already invalid or expired (treated as a successful sign-out for the application).
+
+4. **Local Cleanup**:
+
+* Regardless of the server response, you should clear your local storage (SharedPreferences) after calling this function to complete the logout.
+
+</details>
+
+**Usage example:**
+
+```kotlin
+val scAuth = AuthSoundCloud()
+
+scAuth.signOut(currentAccessToken) { success, error ->
+    if (success) {
+        // Clear your SharedPreferences here
+        clearTokenData()
+    } else {
+        // error
     }
 }
 
