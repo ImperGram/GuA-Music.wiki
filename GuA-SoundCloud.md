@@ -47,9 +47,8 @@ Usage example:
 ```kotlin
 val scAuth = AuthSoundCloud()
 
-scAuth.auth(
-context = context,
-clientID = "you_client_ID",
-redirectURI = "you _redirect_uri"
+scAuth.auth(context, 
+            "you_client_ID", 
+            "you _redirect_uri")
 )
 ```
