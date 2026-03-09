@@ -6,4 +6,5 @@
 
 - [auth() (AuthSoundCloud)](https://github.com/ImperGram/GuA-Music/wiki/GuA-SoundCloud#auth-authsoundcloud),
 - [exchangeCodeForToken() (AuthSoundCloud)](https://github.com/ImperGram/GuA-Music/wiki/GuA-SoundCloud#exchangecodefortoken-authsoundcloud),
-- [SoundCloudTokenResponse (Data Class)](https://github.com/ImperGram/GuA-Music/wiki/GuA-SoundCloud#soundcloudtokenresponse-data-class)
+- [SoundCloudTokenResponse (Data Class)](https://github.com/ImperGram/GuA-Music/wiki/GuA-SoundCloud#soundcloudtokenresponse-data-class),
+- [refreshToken() (AuthSoundCloud)](https://github.com/ImperGram/GuA-Music/wiki/GuA-SoundCloud#refreshToken-authsoundcloud)
