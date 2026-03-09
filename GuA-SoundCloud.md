@@ -23,6 +23,7 @@ The auth() method is the entry point to the authorization process. It is respons
 
 <details>
 <summary>What the function does:</summary>
+
 1. Generate PKCE (Proof Key for Code Exchange):
 
 - A unique code_verifier (a random string) and its derivative, code_challenge, are created within the function.
