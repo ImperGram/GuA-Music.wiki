@@ -5,7 +5,8 @@ Welcome everyone to the first page of the GuA SoundCloud library wiki for Androi
 
 - [auth() (AuthSoundCloud)](https://github.com/ImperGram/GuA-Music/wiki/GuA-SoundCloud#auth-authsoundcloud),
 - [exchangeCodeForToken() (AuthSoundCloud)](https://github.com/ImperGram/GuA-Music/wiki/GuA-SoundCloud#exchangecodefortoken-authsoundcloud),
-- [SoundCloudTokenResponse (Data Class)](https://github.com/ImperGram/GuA-Music/wiki/GuA-SoundCloud#soundcloudtokenresponse-data-class)
+- [SoundCloudTokenResponse (Data Class)](https://github.com/ImperGram/GuA-Music/wiki/GuA-SoundCloud#soundcloudtokenresponse-data-class),
+- [refreshToken (AuthSoundCloud)](https://github.com/ImperGram/GuA-Music/wiki/GuA-SoundCloud#refreshToken-authsoundcloud)
 
 ### auth (AuthSoundCloud)
 
@@ -157,6 +158,66 @@ if (tokenResponse != null) {
     
     // Example: Save to SharedPreferences
     saveToPrefs(token, type)
+}
+
+```
+
+### refreshToken (AuthSoundCloud)
+
+The function accepts: clientID, clientSecret, refreshToken.
+
+<details>
+<summary>Detailed description of each passed value:</summary>
+
+* clientID - this is your client ID value, you can see it in [your app list](https://soundcloud.com/you/apps)
+* clientSecret - this is your client secret value, you can see it in [your app list](https://soundcloud.com/you/apps)
+* refreshToken - this is the refresh token value you received and saved during the previous token exchange or refresh.
+
+</details>
+
+The refreshToken() method is used to obtain a new access token when the current one expires, without forcing the user to go through the full authorization flow again.
+
+<details>
+<summary>What the function does:</summary>
+
+1. Create a refresh request:
+
+* The function prepares a POST request to the SoundCloud OAuth server with `grant_type=refresh_token`.
+
+2. Authentication:
+
+* It sends your `client_id` and `client_secret` along with the `refresh_token` to prove the request is authorized.
+
+3. Update tokens:
+
+* Upon a successful response, the function receives a new `access_token` and potentially a new `refresh_token`.
+
+4. Callback:
+
+* The result is passed back via a callback, providing a new `SoundCloudTokenResponse` object.
+
+</details>
+
+Usage example:
+
+```kotlin
+val scAuth = AuthSoundCloud()
+
+scAuth.refreshToken(
+    clientID = "your_client_ID",
+    clientSecret = "your_client_secret",
+    refreshToken = "your_saved_refresh_token"
+) { tokenResponse, error ->
+    if (tokenResponse != null) {
+        // Success: Update your saved tokens in SharedPreferences
+        saveTokenData(
+            tokenResponse.accessToken,
+            tokenResponse.tokenType,
+            tokenResponse.refreshToken
+        )
+    } else if (error != null) {
+        // Handle error: usually means the user needs to log in again
+    }
 }
 
 ```
