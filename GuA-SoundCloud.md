@@ -6,9 +6,9 @@ Welcome everyone to the first page of the GuA SoundCloud library wiki for Androi
 - [auth() (AuthSoundCloud)](https://github.com/ImperGram/GuA-Music/wiki/GuA-SoundCloud#auth-authsoundcloud),
 - [exchangeCodeForToken() (AuthSoundCloud)](https://github.com/ImperGram/GuA-Music/wiki/GuA-SoundCloud#exchangecodefortoken-authsoundcloud),
 - [SoundCloudTokenResponse (Data Class)](https://github.com/ImperGram/GuA-Music/wiki/GuA-SoundCloud#soundcloudtokenresponse-data-class),
-- [refreshToken (AuthSoundCloud)](https://github.com/ImperGram/GuA-Music/wiki/GuA-SoundCloud#refreshToken-authsoundcloud)
+- [refreshToken() (AuthSoundCloud)](https://github.com/ImperGram/GuA-Music/wiki/GuA-SoundCloud#refreshToken-authsoundcloud)
 
-### auth (AuthSoundCloud)
+### auth() (AuthSoundCloud)
 
 The function accepts: context, clientID, redirectURI.
 <details>
@@ -55,7 +55,7 @@ scAuth.auth(context,
 )
 ```
 
-### exchangeCodeForToken (AuthSoundCloud)
+### exchangeCodeForToken() (AuthSoundCloud)
 
 The function accepts: context, clientID, clientSecret, redirectURI, code.
 
@@ -162,7 +162,7 @@ if (tokenResponse != null) {
 
 ```
 
-### refreshToken (AuthSoundCloud)
+### refreshToken() (AuthSoundCloud)
 
 The function accepts: clientID, clientSecret, refreshToken.
 
