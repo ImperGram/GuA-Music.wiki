@@ -11,10 +11,14 @@ Welcome everyone to the first page of the GuA SoundCloud library wiki for Androi
 The function accepts: context, clientID, redirectURI.
 <details>
 <summary>Detailed description of each passed value:</summary>
-Read about context (here)[https://developer.android.com/reference/android/content/Context]
-clientID - this is your client ID value, you can see it in (your app list)[https://soundcloud.com/you/apps]
-redirectURI - this is your redirect URI value, you can see it in (your app list)[https://soundcloud.com/you/apps]
+
+- Read about context [here](https://developer.android.com/reference/android/content/Context)
+
+- clientID - this is your client ID value, you can see it in [your app list](https://soundcloud.com/you/apps)
+
+- redirectURI - this is your redirect URI value, you can see it in [your app list](https://soundcloud.com/you/apps)
 </details>
+
 The auth() method is the entry point to the authorization process. It is responsible for generating the correct URL for SoundCloud and securely launching the browser on the user's device.
 
 <details>
